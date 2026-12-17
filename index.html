@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitMatch India — Your Perfect Fit. Across Every Brand.</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#0a0a0a; --muted:#5b5b5b; --line:#e8e8e8;
+    --accent:#6d28d9; --accent2:#2563eb; --soft:#f6f5ff;
+    --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;height:64px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .nav-links button{border:0;background:transparent;font:inherit;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--muted);font-weight:600}
+  .nav-links button.active,.nav-links button:hover{background:var(--soft);color:var(--accent)}
+  .btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 20px rgba(109,40,217,.25)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+  .hero{padding:72px 0 48px;text-align:center}
+  .badge{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;letter-spacing:.3px}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-1.5px;margin:18px 0 14px}
+  .sub{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:640px;margin:0 auto 26px}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  section{padding:56px 0}
+  h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.8px;margin:0 0 8px}
+  .section-sub{color:var(--muted);margin:0 0 26px}
+  .grid{display:grid;gap:18px}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:800;margin-bottom:12px}
+  .platforms{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .platform{border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700;color:var(--muted);background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .page{display:none}
+  .page.active{display:block}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  input:focus,select:focus{outline:2px solid rgba(109,40,217,.25);border-color:var(--accent)}
+  .unit-row{display:flex;gap:8px;align-items:center}
+  .unit-row select{width:90px}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .guide .card{padding:16px}
+  .product-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .product-img{height:150px;background:linear-gradient(135deg,#f3f0ff,#e8f0ff);display:grid;place-items:center;font-size:34px}
+  .product-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .product-title{font-weight:700;font-size:15px}
+  .meta{font-size:12px;color:var(--muted)}
+  .pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--soft);color:var(--accent)}
+  .score{font-weight:800;color:var(--accent)}
+  .price{font-weight:800}
+  .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+  .results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .measure-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+  .chip{background:var(--soft);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--accent)}
+  .empty{text-align:center;padding:40px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+  .footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+  .toast.show{opacity:1}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:80;padding:20px}
+  .modal.show{display:grid}
+  .modal-card{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:24px;max-height:85vh;overflow:auto}
+  .demo-note{background:#fff7e6;border:1px solid #ffe2a8;color:#7a4b00;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:16px}
+  @media(max-width:640px){.nav{height:auto;padding:10px 0;flex-wrap:wrap}.nav-links{margin-left:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">FitMatch <span>India</span></div>
+    <nav class="nav-links" id="navLinks">
+      <button data-page="home" class="active">Home</button>
+      <button data-page="profile">My Body Profile</button>
+      <button data-page="shop">Search & Compare</button>
+      <button data-page="results">My Results</button>
+      <button data-page="dashboard">Dashboard</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="wrap hero">
+    <span class="badge">AI-powered fit comparison · Demo data</span>
+    <h1>Stop Guessing Your Size.<br>Find Your Perfect Fit.</h1>
+    <p class="sub">One body profile. Five shopping platforms. The perfect size every time.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="go('profile')">Start Finding My Size</button>
+      <button class="btn btn-ghost" onclick="go('shop')">Browse Demo Products</button>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2>How It Works</h2>
+    <p class="section-sub">Three steps. No size labels guesswork.</p>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon">1</div><h3>Enter your measurements</h3><p>Height, chest and shoulder width — in cm or inches. Add waist, hip, arm, inseam and weight for better accuracy.</p></div>
+      <div class="card"><div class="icon">2</div><h3>Choose a category</h3><p>Men, women or unisex. T-shirts, shirts, jeans, kurtis, dresses and more.</p></div>
+      <div class="card"><div class="icon">3</div><h3>Compare across platforms</h3><p>We compare actual garment measurements against your body, not just S/M/L labels.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Supported Shopping Platforms</h2>
+    <p class="section-sub">Demo product data modelled on these platforms. Not live shopping data.</p>
+    <div class="platforms">
+      <div class="platform">Meesho</div><div class="platform">Flipkart</div><div class="platform">Amazon India</div>
+      <div class="platform">Myntra</div><div class="platform">AJIO</div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Example Size Comparison</h2>
+    <p class="section-sub">Illustrative demo output for a 175 cm / 96 cm chest / 44 cm shoulder profile.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Platform</th><th>Brand</th><th>Recommended</th><th>Fit</th></tr></thead>
+        <tbody>
+          <tr><td>Amazon</td><td>Brand A</td><td>M</td><td>Perfect</td></tr>
+          <tr><td>Myntra</td><td>Brand B</td><td>L</td><td>Perfect</td></tr>
+          <tr><td>AJIO</td><td>Brand C</td><td>M</td><td>Regular</td></tr>
+          <tr><td>Flipkart</td><td>Brand D</td><td>L</td><td>Slightly Loose</td></tr>
+          <tr><td>Meesho</td><td>Brand E</td><td>XL</td><td>Perfect</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Why FitMatch India</h2>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon">✓</div><h3>Measurement-based, not label-based</h3><p>Different brands use different size charts. We compare actual garment measurements.</p></div>
+      <div class="card"><div class="icon">◎</div><h3>Fit preference aware</h3><p>Slim, regular, relaxed or oversized — the same body gets different recommendations.</p></div>
+      <div class="card"><div class="icon">↺</div><h3>Cross-platform comparison</h3><p>Compare fit score and price across five platforms in one table.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Customer Benefits</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3>Fewer returns</h3><p>Better fit before you buy means fewer size-related returns.</p></div>
+      <div class="card"><h3>One profile, every brand</h3><p>Enter measurements once and reuse them across categories and platforms.</p></div>
+      <div class="card"><h3>Honest recommendations</h3><p>If a product lacks enough measurement data, we say so instead of guessing.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="page-profile">
+  <div class="wrap" style="padding-top:36px">
+    <h2>My Body Profile</h2>
+    <p class="section-sub">Enter your measurements once. We save them on this device.</p>
+    <div class="demo-note">Demo mode: your profile is stored in your browser's localStorage. No server is involved.</div>
+
+    <div class="card">
+      <div class="form-grid">
+        <div>
+          <label>Height *</label>
+          <div class="unit-row"><input id="height" type="number" step="0.1" placeholder="175"><select id="heightUnit"><option value="cm">cm</option><option value="in">inch</option></select></div>
+        </div>
+        <div>
+          <label>Chest circumference *</label>
+          <div class="unit-row"><input id="chest" type="number" step="0.1" placeholder="96"><select id="chestUnit"><option value="cm">cm</option><option value="in">inch</option></select></div>
+        </div>
+        <div>
+          <label>Shoulder width *</label>
+          <div class="unit-row"><input id="shoulder" type="number" step="0.1" placeholder="44"><select id="shoulderUnit"><option value="cm">cm</option><option value="in">inch</option></select></div>
+        </div>
+        <div>
+          <label>Gender / category *</label>
+          <select id="gender"><option value="men">Men's clothing</option><option value="women">Women's clothing</option><option value="unisex">Unisex clothing</option></select>
+        </div>
+        <div>
+          <label>Fit preference *</label>
+          <select id="fitPref"><option value="slim">Slim Fit</option><option value="regular" selected>Regular Fit</option><option value="relaxed">Relaxed Fit</option><option value="oversized">Oversized Fit</option></select>
+        </div>
+      </div>
+
+      <h3 style="margin:26px 0 10px;font-size:16px">Optional measurements (improve accuracy)</h3>
+      <div class="form-grid">
+        <div><label>Waist circumference</label><div class="unit-row"><input id="waist" type="number" step="0.1" placeholder="82"><select id="waistUnit"><option value="cm">cm</option><option value="in">inch</option></select></div></div>
+        <div><label>Hip circumference</label><div class="unit-row"><input id="hip" type="number" step="0.1" placeholder="98"><select id="hipUnit"><option value="cm">cm</option><option value="in">inch</option></select></div></div>
+        <div><label>Arm length</label><div class="unit-row"><input id="arm" type="number" step="0.1" placeholder="62"><select id="armUnit"><option value="cm">cm</option><option value="in">inch</option></select></div></div>
+        <div><label>Inseam length</label><div class="unit-row"><input id="inseam" type="number" step="0.1" placeholder="80"><select id="inseamUnit"><option value="cm">cm</option><option value="in">inch</option></select></div></div>
+        <div><label>Weight</label><input id="weight" type="number" step="0.1" placeholder="70"><div class="hint">kg (optional)</div></div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <button class="btn btn-primary" onclick="saveProfile()">Find My Perfect Size</button>
+        <button class="btn btn-ghost" onclick="loadProfile()">Load Saved Profile</button>
+        <button class="btn btn-ghost" onclick="deleteProfile()">Delete Measurements</button>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px">Measurement Guide</h3>
+    <div class="guide">
+      <div class="card"><h3>Chest</h3><p>Wrap the tape around the fullest part of your chest, keeping it level and parallel to the floor.</p></div>
+      <div class="card"><h3>Shoulder</h3><p>Measure straight across from the edge of one shoulder to the edge of the other, across the back.</p></div>
+      <div class="card"><h3>Height</h3><p>Stand against a wall without shoes and measure from the floor to the top of your head.</p></div>
+      <div class="card"><h3>Waist</h3><p>Measure around your natural waistline, usually just above the navel.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <div class="wrap" style="padding-top:36px">
+    <h2>Search & Compare Products</h2>
+    <p class="section-sub">Demo catalogue of 30 products across five platforms. All data is sample data.</p>
+    <div class="demo-note">All products, measurements, prices and scores below are generated from a sample database for demonstration only.</div>
+
+    <div class="card" style="margin-bottom:20px">
+      <label>Search</label>
+      <input id="searchInput" type="text" placeholder="Black oversized T-shirt, men's cotton shirt, women's kurti, blue denim jeans..." oninput="renderProducts()">
+      <div class="filters" style="margin-top:16px">
+        <div><label>Platform</label><select id="fPlatform" onchange="renderProducts()"><option value="">All platforms</option></select></div>
+        <div><label>Category</label><select id="fCategory" onchange="renderProducts()"><option value="">All categories</option></select></div>
+        <div><label>Fit type</label><select id="fFit" onchange="renderProducts()"><option value="">All fits</option><option value="slim">Slim</option><option value="regular">Regular</option><option value="relaxed">Relaxed</option><option value="oversized">Oversized</option></select></div>
+        <div><label>Max price (₹)</label><input id="fPrice" type="number" placeholder="2000" oninput="renderProducts()"></div>
+        <div><label>Sort</label><select id="fSort" onchange="renderProducts()"><option value="fit">Best fit</option><option value="price">Lowest price</option><option value="score">Highest fit score</option><option value="value">Best value</option></select></div>
+      </div>
+    </div>
+
+    <div class="results-head">
+      <div id="productCount" class="meta"></div>
+      <button class="btn btn-ghost btn-sm" onclick="go('results')">View My Results</button>
+    </div>
+    <div id="productGrid" class="grid grid-3"></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="page" id="page-results">
+  <div class="wrap" style="padding-top:36px">
+    <h2>Your Perfect Fit Results</h2>
+    <p class="section-sub">Recommendations are calculated from measurement differences and your fit preference.</p>
+    <div id="resultsBody"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="wrap" style="padding-top:36px">
+    <h2>My Dashboard</h2>
+    <p class="section-sub">Your saved profile, products and comparison history.</p>
+    <div id="dashboardBody"></div>
+  </div>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div><div class="logo">FitMatch <span>India</span></div><p>Your size is not always M, L or XL. Your size depends on the brand. We help you find the right fit before you buy.</p></div>
+    <div><h3>About Us</h3><p>FitMatch India is a demo fashion-tech prototype showing how measurement-based size comparison could work across Indian shopping platforms.</p></div>
+    <div><h3>Contact</h3><p>Demo project — no live contact channel.</p></div>
+    <div><h3>Privacy Policy</h3><p>Measurements are stored only in your browser's localStorage in this demo. No data is sent to a server.</p></div>
+    <div><h3>Disclaimer</h3><p>All products, prices, measurements and fit scores are sample data for demonstration. Not affiliated with Meesho, Flipkart, Amazon India, Myntra or AJIO. No scraping or platform bypassing is performed.</p></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
+
+<script>
+/* ============================================================
+   FitMatch India — demo logic
+   ============================================================ */
+
+const STORAGE_KEY = 'fitmatch_profile_v1';
+const SAVED_KEY   = 'fitmatch_saved_v1';
+const HISTORY_KEY = 'fitmatch_history_v1';
+
+/* ---------- Sample product database (30 products) ---------- */
+/* Each product has garment measurements in cm per size. */
+const PRODUCTS = [
+  // Meesho
+  {id:1, name:"Cotton Round Neck T-shirt", brand:"Meesho Basics", platform:"Meesho", category:"tshirt", gender:"men", price:399, fit:"regular", icon:"👕",
+   sizes:{S:{chest:96,shoulder:42,length:66,sleeve:20},M:{chest:102,shoulder:44,length:68,sleeve:21},L:{chest:108,shoulder:46,length:70,sleeve:22},XL:{chest:114,shoulder:48,length:72,sleeve:23}}},
+  {id:2, name:"Women's Printed Kurti", brand:"Meesho Ethnic", platform:"Meesho", category:"kurti", gender:"women", price:549, fit:"regular", icon:"👗",
+   sizes:{S:{chest:92,shoulder:38,length:96},M:{chest:98,shoulder:40,length:98},L:{chest:104,shoulder:42,length:100},XL:{chest:110,shoulder:44,length:102}}},
+  {id:3, name:"Men's Slim Fit Denim Jeans", brand:"Meesho Denim", platform:"Meesho", category:"jeans", gender:"men", price:699, fit:"slim", icon:"👖",
+   sizes:{30:{waist:76,hip:94,inseam:78},32:{waist:81,hip:99,inseam:79},34:{waist:86,hip:104,inseam:80},36:{waist:91,hip:109,inseam:81}}},
+  {id:4, name:"Unisex Oversized Hoodie", brand:"Meesho Street", platform:"Meesho", category:"hoodie", gender:"unisex", price:799, fit:"oversized", icon:"🧥",
+   sizes:{M:{chest:112,shoulder:48,length:70,sleeve:60},L:{chest:118,shoulder:50,length:72,sleeve:61},XL:{chest:124,shoulder:52,length:74,sleeve:62}}},
+  {id:5, name:"Women's Cotton Top", brand:"Meesho Fashion", platform:"Meesho", category:"top", gender:"women", price:349, fit:"regular", icon:"👚",
+   sizes:{S:{chest:90,shoulder:36,length:60},M:{chest:96,shoulder:38,length:62},L:{chest:102,shoulder:40,length:64}}},
+  {id:6, name:"Men's Casual Shirt", brand:"Meesho Men", platform:"Meesho", category:"shirt", gender:"men", price:599, fit:"regular", icon:"👔",
+   sizes:{M:{chest:104,shoulder:45,length:72,sleeve:60},L:{chest:110,shoulder:47,length:74,sleeve:61},XL:{chest:116,shoulder:49,length:76,sleeve:62}}},
+
+  // Flipkart
+  {id:7, name:"Regular Fit Cotton T-shirt", brand:"Flipkart Fashion", platform:"Flipkart", category:"tshirt", gender:"men", price:499, fit:"regular", icon:"👕",
+   sizes:{S:{chest:98,shoulder:43,length:67,sleeve:20},M:{chest:104,shoulder:45,length:69,sleeve:21},L:{chest:110,shoulder:47,length:71,sleeve:22},XL:{chest:116,shoulder:49,length:73,sleeve:23}}},
+  {id:8, name:"Women's Anarkali Dress", brand:"Flipkart Ethnic", platform:"Flipkart", category:"dress", gender:"women", price:999, fit:"regular", icon:"👗",
+   sizes:{S:{chest:90,shoulder:37,length:130},M:{chest:96,shoulder:39,length:132},L:{chest:102,shoulder:41,length:134}}},
+  {id:9, name:"Men's Straight Fit Trousers", brand:"Flipkart Men", platform:"Flipkart", category:"trousers", gender:"men", price:749, fit:"regular", icon:"👖",
+   sizes:{30:{waist:78,hip:96,inseam:78},32:{waist:83,hip:101,inseam:79},34:{waist:88,hip:106,inseam:80}}},
+  {id:10, name:"Unisex Sweatshirt", brand:"Flipkart Street", platform:"Flipkart", category:"sweatshirt", gender:"unisex", price:699, fit:"relaxed", icon:"🧥",
+   sizes:{M:{chest:110,shoulder:47,length:69,sleeve:59},L:{chest:116,shoulder:49,length:71,sleeve:60},XL:{chest:122,shoulder:51,length:73,sleeve:61}}},
+  {id:11, name:"Women's Saree Blouse", brand:"Flipkart Ethnic", platform:"Flipkart", category:"blouse", gender:"women", price:449, fit:"slim", icon:"👚",
+   sizes:{S:{chest:88,shoulder:35,length:36},M:{chest:94,shoulder:37,length:37},L:{chest:100,shoulder:39,length:38}}},
+  {id:12, name:"Men's Denim Jacket", brand:"Flipkart Denim", platform:"Flipkart", category:"jacket", gender:"men", price:1299, fit:"regular", icon:"🧥",
+   sizes:{M:{chest:108,shoulder:46,length:68,sleeve:62},L:{chest:114,shoulder:48,length:70,sleeve:63},XL:{chest:120,shoulder:50,length:72,sleeve:64}}},
+
+  // Amazon India
+  {id:13, name:"Casual Cotton T-shirt", brand:"Amazon Essentials", platform:"Amazon India", category:"tshirt", gender:"men", price:599, fit:"regular", icon:"👕",
+   sizes:{S:{chest:97,shoulder:43,length:66,sleeve:20},M:{chest:103,shoulder:45,length:68,sleeve:21},L:{chest:109,shoulder:47,length:70,sleeve:22},XL:{chest:115,shoulder:49,length:72,sleeve:23}}},
+  {id:14, name:"Women's Casual Top", brand:"Amazon Fashion", platform:"Amazon India", category:"top", gender:"women", price:499, fit:"regular", icon:"👚",
+   sizes:{S:{chest:89,shoulder:36,length:61},M:{chest:95,shoulder:38,length:63},L:{chest:101,shoulder:40,length:65}}},
+  {id:15, name:"Men's Slim Fit Shirt", brand:"Amazon Men", platform:"Amazon India", category:"shirt", gender:"men", price:899, fit:"slim", icon:"👔",
+   sizes:{M:{chest:100,shoulder:44,length:71,sleeve:60},L:{chest:106,shoulder:46,length:73,sleeve:61},XL:{chest:112,shoulder:48,length:75,sleeve:62}}},
+  {id:16, name:"Unisex Hooded Sweatshirt", brand:"Amazon Street", platform:"Amazon India", category:"hoodie", gender:"unisex", price:899, fit:"relaxed", icon:"🧥",
+   sizes:{M:{chest:112,shoulder:48,length:70,sleeve:60},L:{chest:118,shoulder:50,length:72,sleeve:61},XL:{chest:124,shoulder:52,length:74,sleeve:62}}},
+  {id:17, name:"Women's Denim Jeans", brand:"Amazon Denim", platform:"Amazon India", category:"jeans", gender:"women", price:1099, fit:"slim", icon:"👖",
+   sizes:{26:{waist:66,hip:88,inseam:76},28:{waist:71,hip:93,inseam:77},30:{waist:76,hip:98,inseam:78}}},
+  {id:18, name:"Men's Casual Trousers", brand:"Amazon Men", platform:"Amazon India", category:"trousers", gender:"men", price:799, fit:"regular", icon:"👖",
+   sizes:{30:{waist:78,hip:96,inseam:78},32:{waist:83,hip:101,inseam:79},34:{waist:88,hip:106,inseam:80}}},
+
+  // Myntra
+  {id:19, name:"Cotton T-shirt", brand:"Myntra Basics", platform:"Myntra", category:"tshirt", gender:"men", price:699, fit:"regular", icon:"👕",
+   sizes:{S:{chest:99,shoulder:44,length:67,sleeve:20},M:{chest:105,shoulder:46,length:69,sleeve:21},L:{chest:111,shoulder:48,length:71,sleeve:22},XL:{chest:117,shoulder:50,length:73,sleeve:23}}},
+  {id:20, name:"Women's Printed Kurti", brand:"Myntra Ethnic", platform:"Myntra", category:"kurti", gender:"women", price:899, fit:"regular", icon:"👗",
+   sizes:{S:{chest:91,shoulder:37,length:97},M:{chest:97,shoulder:39,length:99},L:{chest:103,shoulder:41,length:101},XL:{chest:109,shoulder:43,length:103}}},
+  {id:21, name:"Men's Regular Fit Shirt", brand:"Myntra Men", platform:"Myntra", category:"shirt", gender:"men", price:999, fit:"regular", icon:"👔",
+   sizes:{M:{chest:105,shoulder:46,length:73,sleeve:61},L:{chest:111,shoulder:48,length:75,sleeve:62},XL:{chest:117,shoulder:50,length:77,sleeve:63}}},
+  {id:22, name:"Women's Floral Dress", brand:"Myntra Fashion", platform:"Myntra", category:"dress", gender:"women", price:1299, fit:"regular", icon:"👗",
+   sizes:{S:{chest:90,shoulder:37,length:120},M:{chest:96,shoulder:39,length:122},L:{chest:102,shoulder:41,length:124}}},
+  {id:23, name:"Unisex Oversized T-shirt", brand:"Myntra Street", platform:"Myntra", category:"tshirt", gender:"unisex", price:799, fit:"oversized", icon:"👕",
+   sizes:{M:{chest:114,shoulder:50,length:72,sleeve:21},L:{chest:120,shoulder:52,length:74,sleeve:22},XL:{chest:126,shoulder:54,length:76,sleeve:23}}},
+  {id:24, name:"Women's Saree", brand:"Myntra Ethnic", platform:"Myntra", category:"saree", gender:"women", price:1499, fit:"regular", icon:"🥻",
+   sizes:{Free:{chest:0,shoulder:0,length:550}}},
+
+  // AJIO
+  {id:25, name:"Basic Cotton T-shirt", brand:"AJIO Basics", platform:"AJIO", category:"tshirt", gender:"men", price:549, fit:"regular", icon:"👕",
+   sizes:{S:{chest:97,shoulder:43,length:66,sleeve:20},M:{chest:103,shoulder:45,length:68,sleeve:21},L:{chest:109,shoulder:47,length:70,sleeve:22},XL:{chest:115,shoulder:49,length:72,sleeve:23}}},
+  {id:26, name:"Women's Casual Kurti", brand:"AJIO Ethnic", platform:"AJIO", category:"kurti", gender:"women", price:799, fit:"relaxed", icon:"👗",
+   sizes:{S:{chest:93,shoulder:38,length:98},M:{chest:99,shoulder:40,length:100},L:{chest:105,shoulder:42,length:102}}},
+  {id:27, name:"Men's Relaxed Fit Jeans", brand:"AJIO Denim", platform:"AJIO", category:"jeans", gender:"men", price:1199, fit:"relaxed", icon:"👖",
+   sizes:{30:{waist:78,hip:98,inseam:78},32:{waist:83,hip:103,inseam:79},34:{waist:88,hip:108,inseam:80}}},
+  {id:28, name:"Unisex Sweatshirt", brand:"AJIO Street", platform:"AJIO", category:"sweatshirt", gender:"unisex", price:899, fit:"regular", icon:"🧥",
+   sizes:{M:{chest:108,shoulder:46,length:69,sleeve:59},L:{chest:114,shoulder:48,length:71,sleeve:60},XL:{chest:120,shoulder:50,length:73,sleeve:61}}},
+  {id:29, name:"Women's Blouse", brand:"AJIO Ethnic", platform:"AJIO", category:"blouse", gender:"women", price:499, fit:"slim", icon:"👚",
+   sizes:{S:{chest:88,shoulder:35,length:36},M:{chest:94,shoulder:37,length:37},L:{chest:100,shoulder:39,length:38}}},
+  {id:30, name:"Men's Jacket", brand:"AJIO Men", platform:"AJIO", category:"jacket", gender:"men", price:1599, fit:"regular", icon:"🧥",
+   sizes:{M:{chest:108,shoulder:46,length:68,sleeve:62},L:{chest:114,shoulder:48,length:70,sleeve:63},XL:{chest:120,shoulder:50,length:72,sleeve:64}}}
+];
+
+/* ---------- Fit engine ---------- */
+const FIT_EASE = { slim:{chest:4, shoulder:0}, regular:{chest:8, shoulder:1}, relaxed:{chest:12, shoulder:2}, oversized:{chest:18, shoulder:3} };
+
+function getProfile(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); }catch(e){ return null; }
+}
+
+function scoreSize(profile, product, sizeKey){
+  const garment = product.sizes[sizeKey];
+  if(!garment) return null;
+
+  // If product has no usable measurements
+  const hasChest = garment.chest && garment.chest > 0;
+  const hasShoulder = garment.shoulder && garment.shoulder > 0;
+  const hasWaist = garment.waist && garment.waist > 0;
+  if(!hasChest && !hasShoulder && !hasWaist){
+    return {insufficient:true};
+  }
+
+  const fitPref = profile.fitPref || 'regular';
+  const ease = FIT_EASE[fitPref] || FIT_EASE.regular;
+  let diffs = [];
+
+  if(hasChest && profile.chest){
+    const target = profile.chest + ease.chest;
+    diffs.push(Math.abs(garment.chest - target) / 10);
+  }
+  if(hasShoulder && profile.shoulder){
+    const target = profile.shoulder + ease.shoulder;
+    diffs.push(Math.abs(garment.shoulder - target) / 4);
+  }
+  if(hasWaist && profile.waist){
+    // jeans/trousers: garment waist should be close to body waist + small ease
+    diffs.push(Math.abs(garment.waist - (profile.waist + 2)) / 6);
+  }
+
+  if(diffs.length === 0) return {insufficient:true};
+
+  const avgDiff = diffs.reduce((a,b)=>a+b,0) / diffs.length;
+  let score = Math.max(0, Math.min(100, 100 - avgDiff * 12));
+
+  // Category-specific adjustments
+  if((product.category === 'jeans' || product.category === 'trousers') && profile.inseam && garment.inseam){
+    const inseamDiff = Math.abs(garment.inseam - profile.inseam);
+    score -= Math.min(15, inseamDiff * 1.5);
+  }
+  if((product.category === 'kurti' || product.category === 'dress') && profile.height && garment.length){
+    // long garments: rough length expectation based on height
+    const expected = profile.height * (product.category === 'dress' ? 0.72 : 0.56);
+    const lenDiff = Math.abs(garment.length - expected);
+    score -= Math.min(10, lenDiff * 0.4);
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  return {score: Math.round(score), diffs};
+}
+
+function recommendForProduct(profile, product){
+  if(!profile || !profile.chest || !profile.shoulder || !profile.height){
+    return {size:null, score:null, status:'no-profile'};
+  }
+  let best = null;
+  for(const sizeKey of Object.keys(product.sizes)){
+    const res = scoreSize(profile, product, sizeKey);
+    if(!res || res.insufficient) continue;
+    if(!best || res.score > best.score) best = {size:sizeKey, score:res.score};
+  }
+  if(!best) return {size:null, score:null, status:'insufficient'};
+
+  let status = 'Poor Match';
+  if(best.score >= 95) status = 'Excellent Match';
+  else if(best.score >= 88) status = 'Great Match';
+  else if(best.score >= 78) status = 'Good Match';
+  else if(best.score >= 65) status = 'Fair Match';
+
+  // alternative sizes
+  const alts = [];
+  for(const sizeKey of Object.keys(product.sizes)){
+    if(sizeKey === best.size) continue;
+    const res = scoreSize(profile, product, sizeKey);
+    if(res && !res.insufficient){
+      alts.push({size:sizeKey, score:res.score, note: res.score < best.score ? 'Less ideal fit' : ''});
+    }
+  }
+  alts.sort((a,b)=>b.score-a.score);
+
+  return {size:best.size, score:best.score, status, alts:alts.slice(0,2)};
+}
+
+/* ---------- UI helpers ---------- */
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('#navLinks button').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='shop') renderProducts();
+  if(page==='results') renderResults();
+  if(page==='dashboard') renderDashboard();
+}
+
+document.querySelectorAll('#navLinks button').forEach(b=>{
+  b.addEventListener('click', ()=>go(b.dataset.page));
+});
+
+/* ---------- Profile ---------- */
+function toCm(val, unit){ return unit === 'in' ? val * 2.54 : val; }
+
+function saveProfile(){
+  const h = parseFloat(document.getElementById('height').value);
+  const c = parseFloat(document.getElementById('chest').value);
+  const s = parseFloat(document.getElementById('shoulder').value);
+
+  if(!h || !c || !s){ toast('Please enter height, chest and shoulder width.'); return; }
+
+  const profile = {
+    height: toCm(h, document.getElementById('heightUnit').value),
+    chest: toCm(c, document.getElementById('chestUnit').value),
+    shoulder: toCm(s, document.getElementById('shoulderUnit').value),
+    waist: document.getElementById('waist').value ? toCm(parseFloat(document.getElementById('waist').value), document.getElementById('waistUnit').value) : null,
+    hip: document.getElementById('hip').value ? toCm(parseFloat(document.getElementById('hip').value), document.getElementById('hipUnit').value) : null,
+    arm: document.getElementById('arm').value ? toCm(parseFloat(document.getElementById('arm').value), document.getElementById('armUnit').value) : null,
+    inseam: document.getElementById('inseam').value ? toCm(parseFloat(document.getElementById('inseam').value), document.getElementById('inseamUnit').value) : null,
+    weight: document.getElementById('weight').value ? parseFloat(document.getElementById('weight').value) : null,
+    gender: document.getElementById('gender').value,
+    fitPref: document.getElementById('fitPref').value
+  };
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+  toast('Profile saved. Finding your perfect size...');
+  setTimeout(()=>go('results'), 600);
+}
+
+function loadProfile(){
+  const p = getProfile();
+  if(!p){ toast('No saved profile found.'); return; }
+  document.getElementById('height').value = p.height.toFixed(1);
+  document.getElementById('heightUnit').value = 'cm';
+  document.getElementById('chest').value = p.chest.toFixed(1);
+  document.getElementById('chestUnit').value = 'cm';
+  document.getElementById('shoulder').value = p.shoulder.toFixed(1);
+  document.getElementById('shoulderUnit').value = 'cm';
+  document.getElementById('gender').value = p.gender || 'men';
+  document.getElementById('fitPref').value = p.fitPref || 'regular';
+  if(p.waist){ document.getElementById('waist').value = p.waist.toFixed(1); }
+  if(p.hip){ document.getElementById('hip').value = p.hip.toFixed(1); }
+  if(p.arm){ document.getElementById('arm').value = p.arm.toFixed(1); }
+  if(p.inseam){ document.getElementById('inseam').value = p.inseam.toFixed(1); }
+  if(p.weight){ document.getElementById('weight').value = p.weight; }
+  toast('Profile loaded.');
+}
+
+function deleteProfile(){
+  localStorage.removeItem(STORAGE_KEY);
+  toast('Saved measurements deleted.');
+}
+
+/* ---------- Products ---------- */
+function initFilters(){
+  const platforms = [...new Set(PRODUCTS.map(p=>p.platform))];
+  const cats = [...new Set(PRODUCTS.map(p=>p.category))];
+  const pSel = document.getElementById('fPlatform');
+  const cSel = document.getElementById('fCategory');
+  platforms.forEach(p=>pSel.insertAdjacentHTML('beforeend', `<option value="${p}">${p}</option>`));
+  cats.forEach(c=>cSel.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`));
+}
+
+function renderProducts(){
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  const platform = document.getElementById('fPlatform').value;
+  const category = document.getElementById('fCategory').value;
+  const fit = document.getElementById('fFit').value;
+  const maxPrice = parseFloat(document.getElementById('fPrice').value) || Infinity;
+  const sort = document.getElementById('fSort').value;
+  const profile = getProfile();
+
+  let list = PRODUCTS.filter(p=>{
+    if(q && !(`${p.name} ${p.brand} ${p.category} ${p.fit}`.toLowerCase().includes(q))) return false;
+    if(platform && p.platform !== platform) return false;
+    if(category && p.category !== category) return false;
+    if(fit && p.fit !== fit) return false;
+    if(p.price > maxPrice) return false;
+    return true;
+  });
+
+  list = list.map(p=>({...p, rec: recommendForProduct(profile, p)}));
+
+  if(sort === 'price') list.sort((a,b)=>a.price-b.price);
+  else if(sort === 'score') list.sort((a,b)=>(b.rec.score||0)-(a.rec.score||0));
+  else if(sort === 'value') list.sort((a,b)=>((b.rec.score||0)/b.price) - ((a.rec.score||0)/a.price));
+  else list.sort((a,b)=>(b.rec.score||0)-(a.rec.score||0));
+
+  document.getElementById('productCount').textContent = `${list.length} demo product(s) found`;
+  const grid = document.getElementById('productGrid');
+  if(list.length === 0){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No demo products match your filters.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p=>{
+    const rec = p.rec;
+    const recSize = rec.size ? rec.size : '—';
+    const recScore = rec.score ? rec.score + '%' : '—';
+    const status = rec.status === 'insufficient' ? 'Insufficient size information' : (rec.status || 'Enter profile');
+    return `
+      <div class="product-card">
+        <div class="product-img">${p.icon}</div>
+        <div class="product-body">
+          <div class="product-title">${p.name}</div>
+          <div class="meta">${p.brand} · ${p.platform}</div>
+          <div class="meta">Category: ${p.category} · Fit: ${p.fit}</div>
+          <div class="price">₹${p.price}</div>
+          <div class="meta">Sizes: ${Object.keys(p.sizes).join(' / ')}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <span class="pill">Recommended: ${recSize}</span>
+            <span class="pill">Fit Score: ${recScore}</span>
+          </div>
+          <div class="meta">${status}</div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn btn-ghost btn-sm" onclick="openProduct(${p.id})">View Product</button>
+            <button class="btn btn-primary btn-sm" onclick="saveProduct(${p.id})">Save</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ---------- Product modal ---------- */
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const profile = getProfile();
+  const rec = recommendForProduct(profile, p);
+  const sizeRows = Object.entries(p.sizes).map(([k,v])=>{
+    const parts = [];
+    if(v.chest) parts.push(`Chest ${v.chest} cm`);
+    if(v.shoulder) parts.push(`Shoulder ${v.shoulder} cm`);
+    if(v.length) parts.push(`Length ${v.length} cm`);
+    if(v.sleeve) parts.push(`Sleeve ${v.sleeve} cm`);
+    if(v.waist) parts.push(`Waist ${v.waist} cm`);
+    if(v.hip) parts.push(`Hip ${v.hip} cm`);
+    if(v.inseam) parts.push(`Inseam ${v.inseam} cm`);
+    return `<tr><td><b>${k}</b></td><td>${parts.join(', ')}</td></tr>`;
+  }).join('');
+
+  let recHtml = '';
+  if(rec.status === 'no-profile'){
+    recHtml = `<p>Enter your measurements in <b>My Body Profile</b> to get a recommendation.</p>`;
+  } else if(rec.status === 'insufficient'){
+    recHtml = `<p><b>Insufficient size information to guarantee a recommendation.</b></p>`;
+  } else {
+    recHtml = `
+      <p><b>Recommended size: ${rec.size}</b> · Fit score: <b>${rec.score}%</b> · ${rec.status}</p>
+      <p class="meta">Why this size? Chest, shoulder and category-specific measurements were compared against your profile and fit preference.</p>
+      ${rec.alts && rec.alts.length ? `<p class="meta">Alternatives: ${rec.alts.map(a=>`${a.size} (${a.score}%)`).join(', ')}</p>` : ''}
+    `;
+  }
+
+  document.getElementById('modalCard').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div><h2 style="margin:0">${p.name}</h2><p class="meta">${p.brand} · ${p.platform} · ₹${p.price}</p></div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Close</button>
+    </div>
+    <div class="demo-note" style="margin-top:14px">Demo product. Measurements and price are sample data.</div>
+    <h3 style="font-size:15px">Garment measurements</h3>
+    <table><thead><tr><th>Size</th><th>Measurements</th></tr></thead><tbody>${sizeRows}</tbody></table>
+    <h3 style="font-size:15px;margin-top:18px">Recommendation</h3>
+    ${recHtml}
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="saveProduct(${p.id})">Save Product</button>
+      <button class="btn btn-ghost btn-sm" onclick="toast('Demo only — no live product link.')">View Product</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
+
+/* ---------- Save / history ---------- */
+function saveProduct(id){
+  const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+  if(!list.includes(id)){ list.push(id); localStorage.setItem(SAVED_KEY, JSON.stringify(list)); toast('Product saved.'); }
+  else toast('Already saved.');
+}
+
+/* ---------- Results ---------- */
+function renderResults(){
+  const profile = getProfile();
+  const body = document.getElementById('resultsBody');
+
+  if(!profile){
+    body.innerHTML = `<div class="empty">No body profile yet. <button class="btn btn-primary btn-sm" onclick="go('profile')">Enter measurements</button></div>`;
+    return;
+  }
+
+  const fitLabel = {slim:'Slim Fit',regular:'Regular Fit',relaxed:'Relaxed Fit',oversized:'Oversized Fit'}[profile.fitPref] || 'Regular Fit';
+  const chips = `
+    <div class="measure-chips">
+      <span class="chip">Height ${profile.height.toFixed(1)} cm</span>
+      <span class="chip">Chest ${profile.chest.toFixed(1)} cm</span>
+      <span class="chip">Shoulder ${profile.shoulder.toFixed(1)} cm</span>
+      ${profile.waist?`<span class="chip">Waist ${profile.waist.toFixed(1)} cm</span>`:''}
+      ${profile.hip?`<span class="chip">Hip ${profile.hip.toFixed(1)} cm</span>`:''}
+      <span class="chip">${fitLabel}</span>
+    </div>`;
+
+  // products matching gender + all
+  const relevant = PRODUCTS.filter(p=> p.gender === profile.gender || p.gender === 'unisex' || profile.gender === 'unisex');
+  const scored = relevant.map(p=>({...p, rec: recommendForProduct(profile, p)}))
+    .filter(p=>p.rec.size)
+    .sort((a,b)=>b.rec.score - a.rec.score)
+    .slice(0, 12);
+
+  const cards = scored.map(p=>`
+    <div class="product-card">
+      <div class="product-img">${p.icon}</div>
+      <div class="product-body">
+        <div class="product-title">${p.name}</div>
+        <div class="meta">${p.brand} · ${p.platform}</div>
+        <div class="meta">Available: ${Object.keys(p.sizes).join(' / ')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <span class="pill">Recommended: ${p.rec.size}</span>
+          <span class="pill">Fit Score: ${p.rec.score}%</span>
+          <span class="pill">${p.rec.status}</span>
+        </div>
+        <div class="meta" style="margin-top:6px">Why this size? Chest and shoulder measurements match your ${fitLabel.toLowerCase()} preference. ${p.rec.alts&&p.rec.alts.length?`Alternatives: ${p.rec.alts.map(a=>a.size).join(', ')}.`:''}</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-ghost btn-sm" onclick="openProduct(${p.id})">View Product</button>
+          <button class="btn btn-primary btn-sm" onclick="saveProduct(${p.id})">Save</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // comparison table
+  const tableRows = scored.slice(0,8).map(p=>`
+    <tr>
+      <td>${p.platform}</td><td>${p.name}</td><td>₹${p.price}</td>
+      <td>${p.rec.size}</td><td><span class="score">${p.rec.score}%</span></td>
+    </tr>`).join('');
+
+  body.innerHTML = `
+    <div class="card" style="margin-bottom:20px">
+      <h3 style="margin:0">Your Body Measurements</h3>
+      ${chips}
+      <button class="btn btn-ghost btn-sm" onclick="go('profile')">Update Measurements</button>
+    </div>
+    <h3 style="margin:24px 0 12px">Top Recommendations (demo data)</h3>
+    <div class="grid grid-3">${cards || '<div class="empty" style="grid-column:1/-1">No measurable products found for this profile.</div>'}</div>
+    <h3 style="margin:30px 0 12px">Cross-Platform Comparison (demo data)</h3>
+    <div class="card">
+      <table>
+        <thead><tr><th>Platform</th><th>Product</th><th>Price</th><th>Recommended Size</th><th>Fit Score</th></tr></thead>
+        <tbody>${tableRows || '<tr><td colspan="5">No data</td></tr>'}</tbody>
+      </table>
+    </div>`;
+
+  // store history
+  const hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+  hist.unshift({date: new Date().toLocaleString(), profile, count: scored.length});
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0,10)));
+}
+
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  const profile = getProfile();
+  const savedIds = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+  const hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+  const body = document.getElementById('dashboardBody');
+
+  const profileHtml = profile ? `
+    <div class="card">
+      <h3>My Measurements</h3>
+      <p>Height: ${profile.height.toFixed(1)} cm · Chest: ${profile.chest.toFixed(1)} cm · Shoulder: ${profile.shoulder.toFixed(1)} cm</p>
+      <p>Fit preference: ${profile.fitPref} · Category: ${profile.gender}</p>
+      <button class="btn btn-ghost btn-sm" onclick="go('profile')">Edit</button>
+    </div>` : `<div class="empty">No saved profile. <button class="btn btn-primary btn-sm" onclick="go('profile')">Create Profile</button></div>`;
+
+  const savedHtml = savedIds.length ? savedIds.map(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    if(!p) return '';
+    return `<div class="card" style="padding:14px"><b>${p.name}</b><p class="meta">${p.platform} · ₹${p.price}</p></div>`;
+  }).join('') : `<div class="empty">No saved products yet.</div>`;
+
+  const histHtml = hist.length ? hist.map(h=>`<tr><td>${h.date}</td><td>${h.profile.height.toFixed(1)} / ${h.profile.chest.toFixed(1)} / ${h.profile.shoulder.toFixed(1)} cm</td><td>${h.count} products</td></tr>`).join('') : `<tr><td colspan="3">No comparison history.</td></tr>`;
+
+  body.innerHTML = `
+    <div class="grid grid-2">
+      <div>${profileHtml}</div>
+      <div class="card"><h3>My Fit Preferences</h3><p>${profile ? profile.fitPref : '—'}</p><button class="btn btn-ghost btn-sm" onclick="go('profile')">Change</button></div>
+    </div>
+    <h3 style="margin:26px 0 12px">Saved Products</h3>
+    <div class="grid grid-3">${savedHtml}</div>
+    <h3 style="margin:26px 0 12px">Comparison History</h3>
+    <div class="card"><table><thead><tr><th>Date</th><th>Measurements</th><th>Results</th></tr></thead><tbody>${histHtml}</tbody></table></div>
+    <div style="margin-top:20px"><button class="btn btn-ghost btn-sm" onclick="deleteProfile()">Delete Saved Measurements</button></div>`;
+}
+
+/* ---------- Init ---------- */
+initFilters();
+renderProducts();
+</script>
+</body>
+</html>
